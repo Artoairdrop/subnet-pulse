@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subnet Pulse — Bittensor Subnet Health Monitor</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><h1>Subnet Pulse</h1><p>Bittensor subnet health &amp; anomaly monitor for subnet teams and validators.</p></header>
+<main>
+<section><h2>1 · Load a subnet snapshot</h2>
+<p>Paste JSON or CSV (columns: netuid,name,validators,miners,emission,tempo,active,topValidatorShare), or load the labelled sample.</p>
+<textarea id="input" rows="7" aria-label="Snapshot input" placeholder='[{"netuid":1,"name":"Apex","validators":24,"miners":210,"emission":0.42,"active":true,"topValidatorShare":0.18}]'></textarea>
+<div class="row"><button id="sample">Load sample data</button><button id="run">Analyze</button>
+<input id="url" placeholder="…or snapshot JSON URL (adapter)"><button id="fetch">Fetch URL</button></div>
+<p id="source" class="muted"></p></section>
+<section><h2>2 · Health ranking (worst first)</h2><div id="summary" class="muted">No snapshot analyzed yet.</div>
+<div class="wrap"><table><thead><tr><th scope="col">NetUID</th><th scope="col">Subnet</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col">Validators</th><th scope="col">Miners</th><th scope="col">Emission ×median</th><th scope="col">Flags</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
+<section><h2>3 · Export report</h2><button id="export">Download Markdown report</button>
+<p class="muted">Honest scope: analysis runs locally on a snapshot you provide. Live chain/API ingestion is via the URL adapter; sample data is illustrative, not live chain data.</p></section>
+</main>
+<script src="logic.js"></script><script src="sample-data.js"></script><script src="app.js"></script>
+</body></html>
