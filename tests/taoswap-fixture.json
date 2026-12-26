@@ -1,0 +1,34 @@
+{
+ "results": [
+  {
+   "id": 1,
+   "name": "Apex",
+   "active_miners": 3,
+   "emission_percent": 0.18946983486244964,
+   "emission_is_enabled": true,
+   "tempo": 99,
+   "top10_share": 0.5734157823760805,
+   "nakamoto_coefficient": 6
+  },
+  {
+   "id": 3,
+   "name": "Teutonic",
+   "active_miners": 11,
+   "emission_percent": 2.4714842547531033,
+   "emission_is_enabled": true,
+   "tempo": 360,
+   "top10_share": 0.4164727714081037,
+   "nakamoto_coefficient": 19
+  },
+  {
+   "id": 5,
+   "name": "Hone",
+   "active_miners": 245,
+   "emission_percent": 1.2791730353678386,
+   "emission_is_enabled": true,
+   "tempo": 360,
+   "top10_share": 0.7505194302425817,
+   "nakamoto_coefficient": 3
+  }
+ ]
+}

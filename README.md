@@ -8,7 +8,13 @@ is easy to game, or emissions spiking far from the network median. Subnet Pulse
 turns a subnet snapshot into a ranked health report with plain-language flags.
 
 ## What it does
-- Load a snapshot as JSON/CSV paste, a JSON URL (adapter), or the labelled sample.
+- **Load live snapshot**: one click fetches real Finney subnet data (144 subnets
+  verified 26 Dec 2026) from the public keyless Taoswap API
+  (`https://api.taoswap.org/v2/subnets/`, CORS-open, read-only) and maps it to
+  the snapshot schema: active miners, emission %, tempo, top-10 holder share,
+  Nakamoto coefficient. Source + fetch timestamp shown in UI.
+- Or load a snapshot as JSON/CSV paste, a JSON URL (adapter), or the labelled sample.
+- Offline/CLI: `node scripts/export-snapshot.mjs snapshot.json` (zero deps).
 - Health score (0-100) and grade per subnet, worst first.
 - Flags: inactive subnet, fragile validator count, thin miner set, top-validator
   stake concentration (>=33% warn, >=50% critical), emission >=4x median, zero
@@ -20,11 +26,12 @@ Open `index.html` in a browser (no build step), or serve the folder statically.
 Tests: `npm test` (Node, no dependencies).
 
 ## Honest scope
-Analysis runs locally on a snapshot you provide. The URL adapter can fetch any
-JSON endpoint that returns the documented shape, so a Taostats/subtensor indexer
-export can be plugged in without code changes. The bundled sample data is
-illustrative and clearly labelled — it is not live chain data. No keys, no
-wallet, no transactions.
+Live data comes from the Taoswap public API (third-party indexer of Finney),
+fetched read-only in your browser; if it is down, paste/URL/sample paths still
+work. The list endpoint has no per-subnet validator count, so live rows show
+Nakamoto coefficient + top-10 share instead of inventing one. The bundled
+sample data is illustrative and clearly labelled. No keys, no wallet, no
+transactions. Tests include a trimmed real Taoswap response fixture.
 
 ## Snapshot shape
 `[{netuid, name, validators, miners, emission, tempo, active, topValidatorShare}]`
